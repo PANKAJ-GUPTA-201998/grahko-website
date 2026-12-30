@@ -4,16 +4,25 @@ const CONFIG = {
   phoneText: "+91 99999 99999",
   email: "hello@grahko.in",
   payeeName: "Grahko",                      // name on the bank/UPI account
-  upiId: "yourname@upi",                     // your UPI ID
-  razorpayLink: "https://rzp.io/l/your-link" // Razorpay Payment Page / Link
+  upiId: "yourname@upi",                     // your UPI ID (the UPI option stays hidden until you change this)
+  razorpayLink: "https://rzp.io/l/your-link" // Razorpay Payment Page / Link (hidden until you change this)
 };
-// Festival offer: the pill in the nav shows until the last order date, then hides itself.
-// Change these for the next season (e.g. शादी सीज़न, होली).
-const FESTIVAL = { hi: "दिवाली", en: "Diwali", orderBy: "2026-11-01" };
 
-// Prices. PRICE = what you charge now. OFFER.regular = the price after the offer ends.
-// After OFFER.until the site switches to the regular price by itself.
+// One-time prices. A plan must cost less than its parts bought separately (see ADDON);
+// the site works out "you save" from these numbers and hides it if there is no saving.
+const PRICE = { web: 4999, app: 6999, all: 14999, big: 25000 };
+// Monthly prices
+const MONTHLY = { care: 999, boost: 2999, growth: 7999, pro: 9999 };
+// Yearly renewal from year 2: domain, hosting, SSL
+const RENEWAL = 2499;
+// Add-ons that are also part of a plan
+const ADDON = { maps: 1499, whatsapp: 999, logo: 999, review: 799, app: 6999, upi: 999, pages: 1999 };
+
+// Festival offer. No offer is running while "until" is empty.
+// To run one: put the offer price in PRICE, the normal price in OFFER.regular, and the last date in both places, e.g.
+//   PRICE.web = 3999, OFFER = { until: "2027-03-20", name: { hi: "होली ऑफर", en: "Holi offer" }, regular: { web: 4999 } }
+//   FESTIVAL = { hi: "होली", en: "Holi", orderBy: "2027-03-20" }
+// After that date the site goes back to OFFER.regular by itself.
 // Only show a cut price you will really charge afterwards; an offer that never ends is a fake discount.
-const PRICE = { web: 4999, app: 9999, all: 19999, big: 25000 };
-const OFFER = { until: "2026-11-01", name: { hi: "दिवाली ऑफर", en: "Diwali offer" },
-                regular: { web: 9999, app: 16999, all: 29999 } };   // save ₹5,000 / ₹7,000 / ₹10,000; big: no offer
+const OFFER = { until: "", name: { hi: "", en: "" }, regular: {} };
+const FESTIVAL = { hi: "", en: "", orderBy: "" };
