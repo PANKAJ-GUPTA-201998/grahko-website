@@ -10,10 +10,14 @@ Logo: a gold map pin with a shop inside (your shop, on the map). Colours: gold `
 ink `#0E1525`, sand `#FAF8F4`. Fonts: Anek Devanagari for headings and the signboard (English and
 Hindi), Inter and Hind for text. The striped awning from the logo marks the hero and the suggested plan.
 
+## Writing
+Write for a shopkeeper, not for an engineer: say what happens ("They search on Google") before the product
+name ("Google Maps"). One idea per section, short sentences, the same words in English and Hindi.
+
 ## Files
 | File | What it is |
 |---|---|
-| `index.html` | Home page: signboard hero, live shop preview, plans, Care plan, calculator, FAQ, contact |
+| `index.html` | Home page: signboard hero, live shop preview, how a customer arrives, three steps, plans, FAQ, contact |
 | `services.html` | Services page: promotion packages, 20 add-on services, GST and paperwork |
 | `privacy.html`, `terms.html`, `refunds.html` | Policy pages, linked in the footer. Drafts: read them before publishing |
 | `styles.css` | Design for every page |

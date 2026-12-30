@@ -97,7 +97,7 @@
     <a href="/" class="logo" aria-label="Grahko, home"><svg aria-hidden="true"><use href="#logo"/></svg>Grahko</a>
     <div class="nav-links">
       <a href="/#studio" data-sec="studio"><span class="hi">अपनी दुकान देखिए</span><span class="en">See your shop</span></a>
-      <a href="/#services" data-sec="services"><span class="hi">हम क्या करते हैं</span><span class="en">What we do</span></a>
+      <a href="/#services" data-sec="services"><span class="hi">क्या मिलेगा</span><span class="en">What you get</span></a>
       <a href="/#pricing" data-sec="pricing"><span class="hi">दाम</span><span class="en">Pricing</span></a>
       <div class="nav-dd" id="svcDd">
         <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="svcMenu"><span class="hi">सर्विस</span><span class="en">Services</span><svg class="i dd-caret" aria-hidden="true"><use href="#i-chev"/></svg></button>
@@ -139,16 +139,13 @@
     </div>
     <div class="menu-links">
       <a href="/#studio" data-sec="studio"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg><span class="hi">अपनी दुकान देखिए</span><span class="en">See your shop</span></a>
-      <a href="/#services" data-sec="services"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span class="hi">हम क्या करते हैं</span><span class="en">What we do</span></a>
-      <a href="/#calc" data-sec="calc"><svg class="i" aria-hidden="true"><use href="#i-calc"/></svg><span class="hi">कितना फायदा</span><span class="en">Your gain</span></a>
-      <a href="/#why" data-sec="why"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg><span class="hi">हम ही क्यों</span><span class="en">Why Grahko</span></a>
+      <a href="/#services" data-sec="services"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span class="hi">क्या मिलेगा</span><span class="en">What you get</span></a>
       <a href="/#pricing" data-sec="pricing"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg><span class="hi">दाम</span><span class="en">Pricing</span></a>
       <a href="services.html" data-page="services" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span class="hi">सर्विस</span><span class="en">Services</span></a>
       <a class="menu-sub" href="#promotion"><span class="en">Business promotion</span><span class="hi">बिज़नेस प्रमोशन</span></a>
       <a class="menu-sub" href="#addons"><span class="en">Add-on services</span><span class="hi">ऐड-ऑन सर्विस</span></a>
       <a class="menu-sub" href="#tax"><span class="en">GST & paperwork</span><span class="hi">GST और कागज़ी काम</span></a>
       <a href="/#how" data-sec="how"><svg class="i" aria-hidden="true"><use href="#i-steps"/></svg><span class="hi">काम कैसे होता है</span><span class="en">How it works</span></a>
-      <a href="/#work" data-sec="work"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span class="hi">हमारे बारे में</span><span class="en">About us</span></a>
       <a href="/#faq" data-sec="faq"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span class="hi">आपके सवाल</span><span class="en">FAQ</span></a>
       <a href="/#contact" data-sec="contact"><svg class="i" aria-hidden="true"><use href="#i-call"/></svg><span class="hi">संपर्क और पेमेंट</span><span class="en">Contact & payment</span></a>
     </div>
@@ -178,7 +175,6 @@
       <h2><span class="en">More customers, every month.</span><span class="hi">हर महीने, नए ग्राहक।</span></h2>
       <p class="lede"><span class="en">We run your Google profile, social media and WhatsApp offers. You run your shop, and get an honest report every month.</span><span class="hi">आपका Google प्रोफाइल, सोशल मीडिया और WhatsApp ऑफर हम चलाएँगे। आप दुकान चलाइए, हर महीने सच्ची रिपोर्ट पाइए।</span></p>
     </div>
-    <p class="swipe-hint"><span class="hi">खिसकाकर तीनों पैकेज देखिए →</span><span class="en">Swipe to see all three →</span></p>
     <div class="plans promo-plans">
       <div class="plan">
         <h3>Local Boost</h3>
@@ -432,10 +428,6 @@
     }), { rootMargin: "0px 0px -8% 0px" });
     $$(".reveal").forEach(el => rv.observe(el));
   } else $$(".reveal").forEach(el => el.classList.add("in"));
-
-  // On phones the packages swipe sideways; start on the popular one
-  const row = $(".promo-plans"), pop = $(".promo-plans .is-rec");
-  if (row && pop && row.scrollWidth > row.clientWidth) row.scrollLeft = pop.offsetLeft - (row.clientWidth - pop.offsetWidth) / 2;
 
   contactDetails();
   setLang(savedLang());
