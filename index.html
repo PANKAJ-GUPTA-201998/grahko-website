@@ -160,7 +160,7 @@
      "name": "How long does a shop website and app take?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Website in 7 days. With an app, 15–20 days, because Google takes time to approve the app."
+      "text": "Website in 7 days. An app usually takes 15–20 days. If your Google Play account is new, Google asks for a 14-day test first, so it can take longer."
      }
     },
     {
@@ -168,7 +168,7 @@
      "name": "Will money be cut every month?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Website and app are one-time payments. No auto-debit. The monthly plan can be stopped anytime."
+      "text": "No. Website and app are one-time payments, with no auto-debit. From year 2 there is a ₹2,499 yearly renewal for domain and hosting. The Care plan (₹999 a month) is optional and can be stopped any month."
      }
     },
     {
@@ -202,7 +202,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,500..800&family=Inter:wght@400;500;600;700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -319,25 +319,36 @@
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
-  <div class="wrap">
-    <div class="eyebrow"><b>IIT Delhi</b><span class="hi">इंजीनियरों की टीम · 500+ प्रोजेक्ट्स</span><span class="en">Engineering team · 500+ projects</span></div>
-    <h1>
-      <span class="en">Your shop.<br>Online. <span class="soft">In 7 days.</span></span>
-      <span class="hi">आपकी दुकान,<br>ऑनलाइन। <span class="soft">7 दिन में।</span></span>
-    </h1>
-    <p class="lede">
-      <span class="en">Website, app, Google Maps and WhatsApp, all set up for you. So nearby customers can find you, call you and order.</span>
-      <span class="hi">वेबसाइट, ऐप, Google Maps और WhatsApp, सब हम सेट करते हैं। ताकि पास के ग्राहक आपको ढूंढें, कॉल करें और ऑर्डर दें।</span>
-    </p>
-    <div class="hero-cta">
-      <a class="btn btn-dark" href="#studio"><span class="en">See your shop online</span><span class="hi">अपनी दुकान ऑनलाइन देखिए</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a>
-      <a class="btn btn-line js-wa" href="#"><svg class="i i-fill" style="color:var(--wa)" aria-hidden="true"><use href="#i-wa"/></svg><span class="en">Talk on WhatsApp</span><span class="hi">WhatsApp पर बात करें</span></a>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>
+        <span class="en">Your shop.<br>Online.<br><span class="soft">In 7 days.</span></span>
+        <span class="hi">आपकी दुकान,<br>ऑनलाइन।<br><span class="soft">7 दिन में।</span></span>
+      </h1>
+      <p class="lede"><span class="en">Website, app, Google Maps and WhatsApp, all set up for you. Customers can find you, call you and book, even after the shutter is down.</span><span class="hi">वेबसाइट, ऐप, Google Maps और WhatsApp, सब हम सेट करते हैं। ग्राहक आपको ढूंढें, कॉल करें और बुकिंग करें, शटर गिरने के बाद भी।</span></p>
+      <form class="hero-try" id="heroTry">
+        <label for="heroName"><span class="en">Type your shop's name</span><span class="hi">अपनी दुकान का नाम लिखिए</span></label>
+        <div class="try-row">
+          <input id="heroName" class="inp" type="text" maxlength="32" autocomplete="off" placeholder="e.g. Sharma Electricals">
+          <button class="btn btn-dark" type="submit"><span class="en">See it online</span><span class="hi">ऑनलाइन देखिए</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </form>
+      <p class="hero-alt"><span class="en">Free, no sign-up. Or</span><span class="hi">फ्री, कोई साइन-अप नहीं। या</span> <a class="js-wa" href="#"><span class="en">talk to us on WhatsApp</span><span class="hi">WhatsApp पर बात कीजिए</span></a></p>
     </div>
-    <div class="does" aria-label="What we do">
-      <span><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span class="en">Website</span><span class="hi">वेबसाइट</span></span>
-      <span><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span class="en">Mobile app</span><span class="hi">मोबाइल ऐप</span></span>
-      <span><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span class="en">Google Maps</span><span class="hi">Google Maps</span></span>
-      <span><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span class="en">WhatsApp Business</span><span class="hi">WhatsApp Business</span></span>
+    <!-- A shop after closing time: the name on the board is the one being typed -->
+    <div class="front" aria-hidden="true">
+      <div class="front-sky"><span><span class="en">Example</span><span class="hi">उदाहरण</span></span><span><span class="en">11:30 PM</span><span class="hi">रात 11:30</span></span></div>
+      <div class="board"><b class="js-name js-board"></b><small><span class="js-type"></span> · <span class="js-area"></span></small></div>
+      <div class="awning"></div>
+      <div class="shutter">
+        <span class="shut-tag"><span class="en">Closed</span><span class="hi">दुकान बंद है</span></span>
+        <div class="pings">
+          <div class="ping"><span class="ping-ic wa"><svg class="i i-fill" aria-hidden="true"><use href="#i-wa"/></svg></span><p><b><span class="en">New message</span><span class="hi">नया मैसेज</span></b><span class="js-ping-msg"></span></p></div>
+          <div class="ping"><span class="ping-ic ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><p><b class="js-ping-head"></b><span class="js-ping-order"></span></p></div>
+          <div class="ping"><span class="ping-ic map"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><p><b>Google Maps</b><span><span class="en">Someone asked for directions</span><span class="hi">किसी ने दुकान का रास्ता पूछा</span></span></p></div>
+        </div>
+      </div>
+      <div class="ledge"></div>
     </div>
   </div>
 </header>
@@ -473,34 +484,29 @@
 <section id="services">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow"><span class="en">What we do</span><span class="hi">हम क्या करते हैं</span></span>
       <h2><span class="en">Everything your shop needs to be found online.</span><span class="hi">ऑनलाइन दिखने के लिए दुकान को जो चाहिए, सब कुछ।</span></h2>
       <p class="lede"><span class="en">Four things, done right, by one team. You run the shop. We handle the rest.</span><span class="hi">चार काम, सही तरीके से, एक ही टीम से। आप दुकान संभालिए, बाकी हम।</span></p>
     </div>
     <div class="services">
-      <div class="svc reveal">
-        <span class="svc-ic"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span>
-        <h3><span class="en">Website</span><span class="hi">वेबसाइट</span></h3>
-        <p><span class="en">A fast mobile website with your prices, photos, timings and map, plus Call and WhatsApp buttons.</span><span class="hi">तेज़ मोबाइल वेबसाइट: आपके रेट, फोटो, समय और नक्शा, साथ में कॉल और WhatsApp बटन।</span></p>
-        <span class="result"><span class="en">Look trusted from day one</span><span class="hi">पहले दिन से भरोसेमंद</span></span>
+      <div class="svc svc-wide reveal">
+        <div><h3><span class="en">Website</span><span class="hi">वेबसाइट</span></h3>
+        <p><span class="en">A fast mobile website with your prices, photos, timings and map, plus Call and WhatsApp buttons.</span><span class="hi">तेज़ मोबाइल वेबसाइट: आपके रेट, फोटो, समय और नक्शा, साथ में कॉल और WhatsApp बटन।</span></p></div>
+        <div class="mini mini-web" aria-hidden="true"><span class="mini-url"><span class="js-url"></span>.in</span><div class="mini-page"><b class="js-name"></b><span class="mini-btns"><i><span class="en">Call</span><span class="hi">कॉल</span></i><i>WhatsApp</i><i><span class="en">Directions</span><span class="hi">रास्ता</span></i></span></div></div>
       </div>
       <div class="svc reveal">
-        <span class="svc-ic"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span>
-        <h3>Google Maps</h3>
-        <p><span class="en">When someone nearby searches “electrician near me”, your shop shows up with directions and a call button.</span><span class="hi">जब कोई पास में “बिजली वाला” ढूंढे, तो आपकी दुकान दिखे, रास्ते और कॉल बटन के साथ।</span></p>
-        <span class="result"><span class="en">Free with every plan</span><span class="hi">हर प्लान में फ्री</span></span>
+        <div><h3>Google Maps</h3>
+        <p><span class="en">When someone nearby searches, your shop shows up with directions and a call button. Free with every plan.</span><span class="hi">जब कोई पास में ढूंढे, तो आपकी दुकान दिखे, रास्ते और कॉल बटन के साथ। हर प्लान में फ्री।</span></p></div>
+        <div class="mini mini-map" aria-hidden="true"><span class="mini-pin"><b class="js-name"></b><svg><use href="#logo"/></svg></span></div>
       </div>
       <div class="svc reveal">
-        <span class="svc-ic"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>
-        <h3>WhatsApp Business</h3>
-        <p><span class="en">Automatic replies, your price list and bookings, answered even at 11 PM while you sleep.</span><span class="hi">अपने आप जवाब, रेट लिस्ट और बुकिंग, रात 11 बजे भी, जब आप सो रहे हों।</span></p>
-        <span class="result"><span class="en">Never miss a customer</span><span class="hi">कोई ग्राहक न छूटे</span></span>
+        <div><h3>WhatsApp Business</h3>
+        <p><span class="en">Automatic replies, your price list and bookings, answered even while you sleep.</span><span class="hi">अपने आप जवाब, रेट लिस्ट और बुकिंग, जब आप सो रहे हों तब भी।</span></p></div>
+        <div class="mini mini-wa" aria-hidden="true"><span class="js-ping-msg"></span><span class="me js-reply"></span></div>
       </div>
-      <div class="svc reveal">
-        <span class="svc-ic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span>
-        <h3><span class="en">Your own app</span><span class="hi">आपका अपना ऐप</span></h3>
-        <p><span class="en">An Android app in your shop's name on Google Play. Regular customers order or book in one tap.</span><span class="hi">Google Play पर आपकी दुकान के नाम का Android ऐप। पक्के ग्राहक एक टच में ऑर्डर या बुकिंग करें।</span></p>
-        <span class="result"><span class="en">Keep customers coming back</span><span class="hi">ग्राहक बार-बार लौटें</span></span>
+      <div class="svc svc-wide reveal">
+        <div><h3><span class="en">Your own app</span><span class="hi">आपका अपना ऐप</span></h3>
+        <p><span class="en">An Android app in your shop's name on Google Play. Regular customers order or book in one tap.</span><span class="hi">Google Play पर आपकी दुकान के नाम का Android ऐप। पक्के ग्राहक एक टच में ऑर्डर या बुकिंग करें।</span></p></div>
+        <div class="mini mini-app" aria-hidden="true"><span class="app-ic js-emoji"></span><span class="app-tx"><b class="js-name"></b><small><span class="en">Your app on Google Play</span><span class="hi">Google Play पर आपका ऐप</span></small></span><i><span class="en">Install</span><span class="hi">इंस्टॉल</span></i></div>
       </div>
     </div>
   </div>
@@ -510,7 +516,6 @@
 <section class="sand" id="calc">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow"><span class="en">Your gain</span><span class="hi">आपका फायदा</span></span>
       <h2><span class="en">What going online is worth to you.</span><span class="hi">ऑनलाइन आने से आपको कितना फायदा?</span></h2>
       <p class="lede"><span class="en">Move the sliders and see the numbers for yourself.</span><span class="hi">पट्टी खिसकाइए और खुद हिसाब देखिए।</span></p>
     </div>
@@ -544,7 +549,6 @@
 <section id="why">
   <div class="wrap">
     <div class="head center reveal">
-      <span class="eyebrow"><span class="en">Why Grahko</span><span class="hi">Grahko ही क्यों</span></span>
       <h2><span class="en">The honest way to go online.</span><span class="hi">ऑनलाइन आने का ईमानदार तरीका।</span></h2>
     </div>
     <div class="vs reveal">
@@ -574,7 +578,6 @@
 <section class="sand" id="pricing">
   <div class="wrap">
     <div class="head center reveal">
-      <span class="eyebrow"><span class="en">Pricing</span><span class="hi">दाम</span></span>
       <h2><span class="en">Simple prices. Pay once.</span><span class="hi">सीधे दाम। एक बार का खर्चा।</span></h2>
       <p class="lede"><span class="en">No hidden charges. No auto-debit. Half now, half when it's done.</span><span class="hi">कोई छुपा चार्ज नहीं। कोई ऑटो-डेबिट नहीं। आधा अभी, आधा काम पूरा होने पर।</span></p>
       <p class="anchor"><span class="hi">बाहर वेबसाइट बनवाने में <s>₹10,000 – ₹40,000</s> लगते हैं। यहाँ <b class="js-from">₹4,999</b> से।</span><span class="en">A website usually costs <s>₹10,000 – ₹40,000</s>. Here, from <b class="js-from">₹4,999</b>.</span></p>
@@ -588,11 +591,11 @@
         <div class="incl"><span class="on"><span class="hi">वेबसाइट</span><span class="en">Website</span></span><span class="on">Maps</span><span>WhatsApp</span><span><span class="hi">ऐप</span><span class="en">App</span></span></div>
         <div class="price" data-p="web">₹4,999</div>
         <div class="once"><span class="hi">एक बार</span><span class="en">one-time</span><span class="perday" data-pd="web"></span></div>
-        <div class="free-note"><span class="hi">₹1,499 का सामान फ्री</span><span class="en">₹1,499 of extras included free</span></div>
+        <div class="free-note"><span class="en">Google Maps listing free</span><span class="hi">Google Maps लिस्टिंग फ्री</span></div>
         <ul>
           <li><span class="hi">मोबाइल वेबसाइट, 5 सेक्शन तक</span><span class="en">Mobile website, up to 5 sections</span></li>
           <li><span class="hi">.in डोमेन + होस्टिंग, 1 साल फ्री</span><span class="en">.in domain + hosting, 1 year free</span></li>
-          <li><span class="hi">Google Maps <b>(₹1,499 फ्री)</b></span><span class="en">Google Maps <b>(₹1,499 free)</b></span></li>
+          <li><span class="en">Google Maps listing</span><span class="hi">Google Maps पर दुकान</span></li>
           <li><span class="hi">कॉल, WhatsApp और रास्ता बटन</span><span class="en">Call, WhatsApp, map buttons</span></li>
           <li><span class="hi">रेट, फोटो + 15 दिन फ्री बदलाव</span><span class="en">Photos + 15 days of changes</span></li>
         </ul>
@@ -603,15 +606,15 @@
         <h3><span class="hi">वेबसाइट + WhatsApp</span><span class="en">Website + WhatsApp</span></h3>
         <p class="for"><span class="hi">ज़्यादातर दुकानों और सर्विस के लिए</span><span class="en">For most shops and services</span></p>
         <div class="incl"><span class="on"><span class="hi">वेबसाइट</span><span class="en">Website</span></span><span class="on">Maps</span><span class="on">WhatsApp</span><span><span class="hi">ऐप</span><span class="en">App</span></span></div>
-        <div class="price" data-p="app">₹9,999</div>
+        <div class="price" data-p="app">₹6,999</div>
         <div class="once"><span class="hi">एक बार</span><span class="en">one-time</span><span class="perday" data-pd="app"></span></div>
-        <div class="free-note"><span class="hi">₹4,296 का सामान फ्री</span><span class="en">₹4,296 of extras included free</span></div>
+        <div class="free-note js-save" data-save="app"></div>
         <ul>
           <li><span class="hi">पूरी वेबसाइट</span><span class="en">The full website</span></li>
-          <li><span class="hi">Google Maps <b>(₹1,499 फ्री)</b></span><span class="en">Google Maps <b>(₹1,499 free)</b></span></li>
-          <li><span class="hi">WhatsApp बिज़नेस <b>(₹999 फ्री)</b></span><span class="en">WhatsApp Business <b>(₹999 free)</b></span></li>
-          <li><span class="hi">लोगो + रिव्यू QR <b>(₹1,798 फ्री)</b></span><span class="en">Logo + review QR <b>(₹1,798 free)</b></span></li>
-          <li><span class="hi">3 महीने फ्री मदद + हर महीने रिपोर्ट</span><span class="en">3 months help + monthly report</span></li>
+          <li><span class="en">Google Maps listing</span><span class="hi">Google Maps पर दुकान</span></li>
+          <li><span class="en">WhatsApp Business setup</span><span class="hi">WhatsApp बिज़नेस सेटअप</span></li>
+          <li><span class="en">Logo + Google review QR</span><span class="hi">लोगो + Google रिव्यू QR</span></li>
+          <li><span class="en">Care plan for 3 months</span><span class="hi">3 महीने का केयर प्लान</span></li>
         </ul>
         <a class="btn btn-line js-plan-btn" href="#"><span class="hi">यह प्लान चुनें</span><span class="en">Choose this plan</span></a>
       </div>
@@ -620,15 +623,15 @@
         <h3><span class="hi">सब कुछ</span><span class="en">Everything</span></h3>
         <p class="for"><span class="hi">क्लिनिक और बड़ी दुकानों के लिए</span><span class="en">For clinics and busy shops</span></p>
         <div class="incl"><span class="on"><span class="hi">वेबसाइट</span><span class="en">Website</span></span><span class="on">Maps</span><span class="on">WhatsApp</span><span class="on"><span class="hi">ऐप</span><span class="en">App</span></span></div>
-        <div class="price" data-p="all">₹19,999</div>
-        <div class="once"><span class="hi">+ ₹999 महीना, जब चाहें बंद</span><span class="en">+ ₹999 a month, stop anytime</span></div>
-        <div class="free-note"><span class="hi">₹7,294 का सामान फ्री</span><span class="en">₹7,294 of extras included free</span></div>
+        <div class="price" data-p="all">₹14,999</div>
+        <div class="once"><span class="en">+ Care <span data-rate="care">₹999</span> a month, stop anytime</span><span class="hi">+ केयर <span data-rate="care">₹999</span> महीना, जब चाहें बंद</span></div>
+        <div class="free-note js-save" data-save="all"></div>
         <ul>
-          <li><span class="hi">वेबसाइट, Maps, WhatsApp, लोगो</span><span class="en">Website, Maps, WhatsApp, logo</span></li>
+          <li><span class="en">All of Website + WhatsApp</span><span class="hi">वेबसाइट + WhatsApp का सब कुछ</span></li>
           <li><span class="hi">Google Play पर आपका अपना ऐप</span><span class="en">Your own app on Google Play</span></li>
           <li><span class="hi">WhatsApp पर ऑटो बुकिंग/ऑर्डर</span><span class="en">Auto bookings on WhatsApp</span></li>
-          <li><span class="hi">UPI + Insta/FB पेज <b>(₹2,998 फ्री)</b></span><span class="en">UPI + Insta/FB pages <b>(₹2,998 free)</b></span></li>
-          <li><span class="hi">हर महीने बदलाव, SEO, रिपोर्ट</span><span class="en">Monthly updates, SEO, report</span></li>
+          <li><span class="en">UPI + Instagram and Facebook pages</span><span class="hi">UPI + Instagram और Facebook पेज</span></li>
+          <li><span class="en">Care plan: updates and report</span><span class="hi">केयर प्लान: बदलाव और रिपोर्ट</span></li>
         </ul>
         <a class="btn btn-line js-plan-btn" href="#"><span class="hi">यह प्लान चुनें</span><span class="en">Choose this plan</span></a>
       </div>
@@ -649,8 +652,23 @@
         <a class="btn btn-line js-plan-btn" href="#"><span class="hi">दाम पूछें</span><span class="en">Ask for a price</span></a>
       </div>
     </div>
-    <div class="extras reveal">
-      <span><span class="hi">दूसरे साल से रिन्यूअल: <b>₹2,499/साल</b> (डोमेन, होस्टिंग, SSL)</span><span class="en">Renewal from year 2: <b>₹2,499/year</b> (domain, hosting, SSL)</span></span>
+    <div class="care reveal">
+      <div class="care-main">
+        <h3><span class="en">Care plan</span><span class="hi">केयर प्लान</span></h3>
+        <p><span class="en">We look after your website once it is live. Add it to any plan, stop any month.</span><span class="hi">वेबसाइट लाइव होने के बाद उसका ध्यान हम रखते हैं। किसी भी प्लान में जोड़िए, जब चाहें बंद कीजिए।</span></p>
+      </div>
+      <ul>
+        <li><span class="en">Price, photo and timing changes</span><span class="hi">रेट, फोटो और समय में बदलाव</span></li>
+        <li><span class="en">Report every month</span><span class="hi">हर महीने रिपोर्ट</span></li>
+        <li><span class="en">Help on WhatsApp</span><span class="hi">WhatsApp पर मदद</span></li>
+      </ul>
+      <div class="care-buy">
+        <strong><span data-rate="care">₹999</span><small><span class="en">/month</span><span class="hi">/महीना</span></small></strong>
+        <a class="btn btn-gold js-addon" href="#" data-en="Care plan" data-hi="केयर प्लान"><span class="en">Add Care</span><span class="hi">केयर जोड़ें</span></a>
+      </div>
+    </div>
+    <div class="extras">
+      <span><span class="en">From year 2, every plan renews at <b><span data-rate="renewal">₹2,499</span> a year</b> for domain, hosting and SSL.</span><span class="hi">दूसरे साल से हर प्लान का रिन्यूअल <b><span data-rate="renewal">₹2,499</span> साल</b>: डोमेन, होस्टिंग और SSL।</span></span>
       <a class="link" href="services.html"><span class="hi">प्रमोशन पैकेज, ऐड-ऑन और GST सर्विस देखें</span><span class="en">See promotion, add-ons and GST services</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
@@ -660,14 +678,13 @@
 <section class="sand" id="how">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow"><span class="en">How it works</span><span class="hi">काम कैसे होता है</span></span>
       <h2><span class="en">From hello to online in 7&nbsp;days.</span><span class="hi">पहली बात से ऑनलाइन तक, 7&nbsp;दिन।</span></h2>
     </div>
-    <div class="steps">
+    <div class="steps timeline">
       <div class="step reveal"><div class="when"><span class="hi">दिन 1</span><span class="en">Day 1</span></div><h3><span class="hi">बात करें</span><span class="en">Talk to us</span></h3><p><span class="hi">WhatsApp, फोन या वीडियो कॉल पर। पैसे देने से पहले सब समझ लीजिए।</span><span class="en">On WhatsApp, phone or video call. Understand everything before you pay.</span></p></div>
       <div class="step reveal"><div class="when"><span class="hi">दिन 1</span><span class="en">Day 1</span></div><h3><span class="hi">आधे पैसे</span><span class="en">Pay half</span></h3><p><span class="hi">आधे अभी, बाकी काम पूरा होने पर। हर पेमेंट की रसीद मिलेगी।</span><span class="en">Half to start, the rest when it's done. A receipt for every payment.</span></p></div>
       <div class="step reveal"><div class="when"><span class="hi">दिन 3–4</span><span class="en">Day 3–4</span></div><h3><span class="hi">डिज़ाइन देखें</span><span class="en">See the design</span></h3><p><span class="hi">पहला डिज़ाइन आपको दिखाएंगे। जो बदलना हो, बताइए।</span><span class="en">We show you the first design. Tell us what to change.</span></p></div>
-      <div class="step reveal"><div class="when"><span class="hi">दिन 7</span><span class="en">Day 7</span></div><h3><span class="hi">आप ऑनलाइन!</span><span class="en">You're online</span></h3><p><span class="hi">वेबसाइट लाइव। ऐप वाले काम में 15–20 दिन (Google Play की मंज़ूरी)।</span><span class="en">Website live. Apps take 15–20 days for Google Play approval.</span></p></div>
+      <div class="step reveal"><div class="when"><span class="hi">दिन 7</span><span class="en">Day 7</span></div><h3><span class="hi">आप ऑनलाइन!</span><span class="en">You're online</span></h3><p><span class="hi">वेबसाइट लाइव। ऐप में आम तौर पर 15–20 दिन।</span><span class="en">Your website is live. Apps usually take 15–20 days.</span></p></div>
     </div>
   </div>
 </section>
@@ -676,7 +693,6 @@
 <section id="work">
   <div class="wrap about-grid">
     <div class="reveal">
-      <span class="eyebrow"><span class="en">About Grahko</span><span class="hi">Grahko के बारे में</span></span>
       <h2><span class="en">Built by engineers. Priced for shopkeepers.</span><span class="hi">इंजीनियरों का काम। दुकानदार का दाम।</span></h2>
       <p class="about"><span class="hi"><b>Grahko</b> इंदिरापुरम, गाज़ियाबाद (दिल्ली NCR) की एक टीम है, जो दुकानों और छोटे बिज़नेस को <b>ऑफलाइन से ऑनलाइन</b> लाती है। हम वेबसाइट, Android ऐप, Google Maps पर दुकान (Google Business Profile) और WhatsApp Business सेटअप करते हैं, और बाद में भी मदद करते हैं।</span><span class="en"><b>Grahko</b> is a team in Indirapuram, Ghaziabad (Delhi NCR) that takes shops and small businesses <b>from offline to online</b>. We build websites and Android apps, set up Google Maps listings (Google Business Profile) and WhatsApp Business, and keep helping after launch.</span></p>
       <p class="about"><span class="hi">बिजली वाले, किराना, मेडिकल स्टोर, सैलून, क्लिनिक, कोचिंग, स्कूल, ढाबा, कपड़े की दुकान, वकील/CA और जिम के लिए, पूरे भारत में।</span><span class="en">For electricians, grocery and medical stores, salons, clinics, coaching centres, schools, dhabas, clothes shops, lawyers, CAs and gyms, across India.</span></p>
@@ -699,7 +715,6 @@
 <section class="sand" id="faq">
   <div class="wrap faq-wrap">
     <div class="head reveal">
-      <span class="eyebrow"><span class="en">FAQ</span><span class="hi">सवाल-जवाब</span></span>
       <h2><span class="hi">आपके सवाल</span><span class="en">Questions, answered.</span></h2>
     </div>
     <div class="faq-list">
@@ -708,9 +723,9 @@
       <details><summary><span class="hi">ऊपर जो दिखा, क्या सच में ऐसा बनेगा?</span><span class="en">Will it really look like the preview?</span></summary>
         <p><span class="hi">हाँ, यह बस एक झलक है। असली वेबसाइट में आपकी दुकान की फोटो, आपके रेट और आपकी पूरी जानकारी होगी।</span><span class="en">Yes, the preview is just a glimpse. Your real website will have your shop photos, your prices and all your details.</span></p></details>
       <details><summary><span class="hi">दुकान की वेबसाइट और ऐप बनने में कितने दिन लगते हैं?</span><span class="en">How long does a shop website and app take?</span></summary>
-        <p><span class="hi">वेबसाइट 7 दिन में। ऐप वाले काम में 15–20 दिन, क्योंकि ऐप को Google से पास होने में टाइम लगता है।</span><span class="en">Website in 7 days. With an app, 15–20 days, because Google takes time to approve the app.</span></p></details>
+        <p><span class="hi">वेबसाइट 7 दिन में। ऐप में आम तौर पर 15–20 दिन। अगर आपका Google Play अकाउंट नया है, तो Google पहले 14 दिन का टेस्ट माँगता है, इसलिए ज़्यादा समय लग सकता है।</span><span class="en">Website in 7 days. An app usually takes 15–20 days. If your Google Play account is new, Google asks for a 14-day test first, so it can take longer.</span></p></details>
       <details><summary><span class="hi">क्या हर महीने पैसे कटेंगे?</span><span class="en">Will money be cut every month?</span></summary>
-        <p><span class="hi">नहीं। वेबसाइट और ऐप का पैसा एक बार। कोई ऑटो-डेबिट नहीं। महीने वाला प्लान जब चाहें बंद करें।</span><span class="en">No. Website and app are one-time payments. No auto-debit. The monthly plan can be stopped anytime.</span></p></details>
+        <p><span class="hi">नहीं। वेबसाइट और ऐप का पैसा एक बार, कोई ऑटो-डेबिट नहीं। दूसरे साल से डोमेन और होस्टिंग का <span data-rate="renewal">₹2,499</span> सालाना रिन्यूअल है। केयर प्लान (<span data-rate="care">₹999</span> महीना) आपकी मर्ज़ी पर है, जब चाहें बंद करें।</span><span class="en">No. Website and app are one-time payments, with no auto-debit. From year 2 there is a <span data-rate="renewal">₹2,499</span> yearly renewal for domain and hosting. The Care plan (<span data-rate="care">₹999</span> a month) is optional and can be stopped any month.</span></p></details>
       <details><summary><span class="hi">वेबसाइट किसके नाम पर होगी?</span><span class="en">Whose name will the website be in?</span></summary>
         <p><span class="hi">आपके नाम पर। वेबसाइट, Google वाली दुकान और ऐप, सब आपका।</span><span class="en">Yours. The website, Google listing and app all belong to you.</span></p></details>
       <details><summary><span class="hi">क्या Google पर सबसे ऊपर आ जाएंगे?</span><span class="en">Will I be at the top of Google?</span></summary>
@@ -750,9 +765,22 @@
 
 <footer>
   <div class="wrap">
-    <span class="logo"><svg aria-hidden="true"><use href="#logo"/></svg>Grahko</span>
-    <span><span class="hi">वेबसाइट · ऐप · Google Maps · WhatsApp</span><span class="en">Website · App · Google Maps · WhatsApp</span></span>
-    <span>© <span class="js-year"></span> Grahko</span>
+    <div class="foot-brand">
+      <a class="logo" href="/"><svg aria-hidden="true"><use href="#logo"/></svg>Grahko</a>
+      <p><span class="en">Websites, apps, Google Maps and WhatsApp for local shops. Indirapuram, Ghaziabad.</span><span class="hi">दुकानों के लिए वेबसाइट, ऐप, Google Maps और WhatsApp। इंदिरापुरम, गाज़ियाबाद।</span></p>
+    </div>
+    <div class="foot-links">
+      <a href="/#pricing"><span class="en">Pricing</span><span class="hi">दाम</span></a>
+      <a href="/services"><span class="en">Services</span><span class="hi">सर्विस</span></a>
+      <a href="/#faq"><span class="en">FAQ</span><span class="hi">सवाल</span></a>
+      <a href="/#contact"><span class="en">Contact</span><span class="hi">संपर्क</span></a>
+    </div>
+    <div class="foot-links">
+      <a href="/privacy"><span class="en">Privacy</span><span class="hi">प्राइवेसी</span></a>
+      <a href="/terms"><span class="en">Terms</span><span class="hi">शर्तें</span></a>
+      <a href="/refunds"><span class="en">Refunds and cancellation</span><span class="hi">रिफंड और कैंसिलेशन</span></a>
+    </div>
+    <span class="foot-copy">© <span class="js-year"></span> Grahko</span>
   </div>
 </footer>
 
@@ -766,6 +794,7 @@
 <a class="fab js-wa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
 
 <script src="config.js"></script>
+<script src="site.js"></script>
 <script>
   // Customer reviews. Add only REAL reviews, with the customer's permission.
   // The section stays hidden while this list is empty. "link" can point to their Google review or shop page.
@@ -930,13 +959,18 @@
     $$(".price[data-p]").forEach(el => {
       const k = el.dataset.p, was = priceWas(k);
       el.innerHTML = (was ? `<s>${rupee(was)}</s>` : "") + rupee(priceNow(k)) +
-        (was ? `<span class="offer-tag">${OFFER.name[lang]} · ${hi ? "1 नवंबर तक" : "till 1 Nov"}</span>` : "");
+        (was ? `<span class="offer-tag">${OFFER.name[lang]} · ${hi ? offerDate("hi") + " तक" : "till " + offerDate("en")}</span>` : "");
     });
     $$(".perday[data-pd]").forEach(el => {
       const d = Math.round(priceNow(el.dataset.pd) / 365);
       el.textContent = d <= 20 ? (hi ? `≈ रोज़ ₹${d}` : `≈ ₹${d} a day`) : (hi ? `≈ रोज़ ₹${d}` : `≈ ₹${d} a day`);
     });
-    $$(".js-from").forEach(el => el.textContent = rupee(priceNow("web")));
+    // "You save" only shows when the plan really is cheaper than its parts
+    $$(".js-save").forEach(el => {
+      const save = bundleSave(el.dataset.save);
+      el.textContent = save > 0 ? (hi ? `अलग-अलग लेने से ${rupee(save)} कम` : `${rupee(save)} less than buying separately`) : "";
+    });
+    renderRates();
   }
 
   // More detail for each business's preview: rating, trust badges, an offer, a review,
@@ -1132,23 +1166,15 @@
     all:{hi:"सब कुछ (अपने आप ऑर्डर/बुकिंग)",en:"Everything (auto orders/bookings)"},
     big:{hi:"स्कूल पोर्टल",en:"School portal",from:true}
   };
-  // Price helpers: offer price until OFFER.until, regular price after that (automatically)
-  const offerOn = () => new Date() <= new Date(OFFER.until + "T23:59:59+05:30");
-  const priceNow = k => (offerOn() || !OFFER.regular[k]) ? PRICE[k] : OFFER.regular[k];
-  const priceWas = k => (offerOn() && OFFER.regular[k]) ? OFFER.regular[k] : null;
   // Google Maps listing is free in every plan, so the plan price is the whole price
   const recPrice = k => priceNow(k);
   const recWas   = k => priceWas(k);
   const planName = k => PLANS[k];
-  const PLAN_CARD_NAME = {web:{hi:"वेबसाइट",en:"Website"},app:{hi:"वेबसाइट + WhatsApp",en:"Website + WhatsApp"},all:{hi:"सब कुछ",en:"Everything"},big:{hi:"बड़ा काम",en:"Big projects"}};
+  const PLAN_CARD_NAME = {web:{hi:"वेबसाइट",en:"Website"},app:{hi:"वेबसाइट + WhatsApp",en:"Website + WhatsApp"},all:{hi:"सब कुछ",en:"Everything"},big:{hi:"बड़ा काम",en:"Custom"}};
 
-  const $ = s => document.querySelector(s);
-  const $$ = s => document.querySelectorAll(s);
-  const nameEl = $("#shopName"), areaEl = $("#shopArea");
+  const nameEl = $("#shopName"), areaEl = $("#shopArea"), heroEl = $("#heroName");
   let lang = "en", type = "electrician", userTouchedProfit = false;
 
-  const rupee = n => "₹" + Math.round(n).toLocaleString("en-IN");
-  const waLink = msg => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
   let demoName = null, photoUrl = null;
   const shopName = () => nameEl.value.trim() || demoName || (lang === "hi" ? "आपकी दुकान" : "Your Shop");
 
@@ -1170,6 +1196,16 @@
     $$(".type").forEach(b => b.setAttribute("aria-pressed", b.dataset.type === type ? "true" : "false"));
     buildScreens();
     $$(".js-name").forEach(el => el.textContent = name);
+    if (document.activeElement !== heroEl) heroEl.value = nameEl.value;
+    $(".js-board").style.setProperty("--len", Math.max(9, name.replace(/\p{M}/gu, "").length));
+    const takesOrders = SHOW[type].kind === "order";
+    $$(".js-type").forEach(el => el.textContent = t[lang]);
+    $$(".js-emoji").forEach(el => el.textContent = t.e);
+    $$(".js-ping-msg").forEach(el => el.textContent = t.msg[lang]);
+    const slot = SHOW[type].slot;   // the signboard shows 11:30 PM, so bookings are for the next days
+    $$(".js-ping-order").forEach(el => el.textContent = takesOrders || !slot ? t.order[lang] : `${slot.svc[lang]} · ${slot.when[lang]}`);
+    $$(".js-ping-head").forEach(el => el.textContent = takesOrders ? (lang === "hi" ? "ऑर्डर पक्का" : "Order confirmed") : (lang === "hi" ? "बुकिंग पक्की" : "Booking confirmed"));
+    $$(".js-reply").forEach(el => el.textContent = lang === "hi" ? "नमस्ते 🙏 जी हाँ, हो जाएगा। रेट लिस्ट यह रही।" : "Hello 🙏 Yes, we can do that. Here is our price list.");
     $$(".js-area").forEach(el => el.textContent = area || (lang === "hi" ? "आपका इलाका" : "Your area"));
     $$(".js-area-q").forEach(el => el.textContent = area || (lang === "hi" ? "पास में" : "near me"));
     if (typeof autoScroll === "function") autoScroll();
@@ -1189,22 +1225,23 @@
     if (was) {
       offerEl.style.display = "";
       offerEl.textContent = lang === "hi"
-        ? `${OFFER.name.hi}: ${rupee(was - now)} की बचत, 1 नवंबर तक`
-        : `${OFFER.name.en}: save ${rupee(was - now)} till 1 November`;
+        ? `${OFFER.name.hi}: ${rupee(was - now)} की बचत, ${offerDate("hi")} तक`
+        : `${OFFER.name.en}: save ${rupee(was - now)} till ${offerDate("en")}`;
     } else offerEl.style.display = "none";
     $(".js-why").textContent = SHOW[type].why[lang];
     $(".js-ps-price").innerHTML = $(".buy .js-plan-price").innerHTML;
     $(".js-ps-off").textContent = was ? (lang === "hi" ? `${rupee(was - now)} की बचत` : `Save ${rupee(was - now)}`) : "";
     // Per-day cost, free items, low starting amount
-    const yearly = now + (t.plan === "all" ? 999 * 12 : 0);
+    const yearly = now + (t.plan === "all" ? MONTHLY.care * 12 : 0);
     const perDay = Math.round(yearly / 365);
     $(".js-perday").textContent = lang === "hi"
       ? (perDay <= 20 ? `रोज़ सिर्फ ₹${perDay}, एक चाय से भी कम` : `पूरे साल का हिसाब: रोज़ सिर्फ ₹${perDay}`)
       : (perDay <= 20 ? `Just ₹${perDay} a day, less than a cup of tea` : `Over a year, just ₹${perDay} a day`);
+    const planSave = bundleSave(t.plan);
     const FREE = {
-      web: {hi:"Google Maps पर दुकान (₹1,499) फ्री", en:"Google Maps listing (₹1,499) included free"},
-      app: {hi:"Google Maps, WhatsApp, लोगो और रिव्यू QR (₹4,296) फ्री", en:"Google Maps, WhatsApp, logo and review QR (₹4,296) included free"},
-      all: {hi:"₹7,294 का सामान फ्री: Google Maps, WhatsApp, लोगो, UPI, सोशल पेज, रिव्यू QR", en:"₹7,294 of extras free: Google Maps, WhatsApp, logo, UPI, social pages, review QR"}
+      web: {hi:`Google Maps पर दुकान (${rupee(ADDON.maps)}) फ्री`, en:`Google Maps listing (${rupee(ADDON.maps)}) included free`},
+      app: planSave > 0 && {hi:`Google Maps, WhatsApp, लोगो और रिव्यू QR साथ में, अलग-अलग लेने से ${rupee(planSave)} कम`, en:`Google Maps, WhatsApp, logo and review QR included, ${rupee(planSave)} less than separately`},
+      all: planSave > 0 && {hi:`ऐप, UPI और सोशल पेज भी साथ में, अलग-अलग लेने से ${rupee(planSave)} कम`, en:`App, UPI and social pages included too, ${rupee(planSave)} less than separately`}
     };
     const freeTxt = FREE[t.plan] ? FREE[t.plan][lang] : "";
     $(".js-free").textContent = freeTxt; $(".js-free").style.display = freeTxt ? "" : "none";
@@ -1215,7 +1252,7 @@
     const BREAK = {
       web: {hi:`${rupee(priceNow("web"))} में वेबसाइट + Google Maps, एक बार`, en:`Website + Google Maps for ${rupee(priceNow("web"))}, one-time`},
       app: {hi:"एक बार का खर्चा, कोई महीने का चार्ज नहीं", en:"One-time cost, no monthly charge"},
-      all: {hi:`${rupee(priceNow("all"))} एक बार + ₹999 महीना (जब चाहें बंद)`, en:`${rupee(priceNow("all"))} one-time + ₹999 a month (stop anytime)`},
+      all: {hi:`${rupee(priceNow("all"))} एक बार + ${rupee(MONTHLY.care)} महीना (जब चाहें बंद)`, en:`${rupee(priceNow("all"))} one-time + ${rupee(MONTHLY.care)} a month (stop anytime)`},
       big: {hi:"दाम आपकी ज़रूरत के हिसाब से तय होगा", en:"Price depends on what you need"}
     };
     $(".js-breakdown").textContent = BREAK[t.plan][lang];
@@ -1290,7 +1327,7 @@
     const cust = +$("#cCust").value, profit = +$("#cProfit").value;
     const monthly = cust * profit;
     const p = PLANS[TYPES[type].plan];
-    const net = monthly - (TYPES[type].plan === "all" ? 999 : 0);
+    const net = monthly - (TYPES[type].plan === "all" ? MONTHLY.care : 0);
     $("#oCust").textContent = cust;
     $("#oProfit").textContent = rupee(profit);
     $("#oMonth").textContent = rupee(monthly);
@@ -1319,6 +1356,14 @@
   nameEl.addEventListener("input", () => { stopDemo(); render(); });
   areaEl.addEventListener("input", () => { stopDemo(); render(); });
   nameEl.addEventListener("focus", stopDemo);
+  heroEl.addEventListener("focus", stopDemo);
+  heroEl.addEventListener("input", () => { stopDemo(); nameEl.value = heroEl.value; render(); });
+  $("#heroTry").addEventListener("submit", e => {
+    e.preventDefault(); stopDemo(); heroEl.blur();
+    // on phones the live preview sits below the form, so go straight to it once a name is typed
+    const stacked = window.matchMedia("(max-width:960px)").matches;
+    $(heroEl.value.trim() && stacked ? "#preview" : "#studio").scrollIntoView();
+  });
 
   // Shop photo: stays on this phone only, nothing is uploaded
   const photoIn = $("#shopPhoto"), screenEl = $(".screen");
@@ -1567,7 +1612,7 @@
     document.documentElement.dataset.lang = l;
     document.documentElement.lang = l;
     document.title = l === "hi" ? "Grahko: आपकी दुकान 7 दिन में ऑनलाइन। वेबसाइट, ऐप, Google Maps और WhatsApp" : "Grahko: your shop online in 7 days. Website, app, Google Maps & WhatsApp";
-    nameEl.placeholder = l === "hi" ? "जैसे: शर्मा इलेक्ट्रिकल्स" : "e.g. Sharma Electricals";
+    nameEl.placeholder = heroEl.placeholder = l === "hi" ? "जैसे: शर्मा इलेक्ट्रिकल्स" : "e.g. Sharma Electricals";
     areaEl.placeholder = l === "hi" ? "जैसे: इंदिरापुरम" : "e.g. Indirapuram";
     mic.setAttribute("aria-label", l === "hi" ? "बोलकर बताइए" : "Speak");
     $$("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.setLang === l ? "true" : "false"));
@@ -1580,24 +1625,6 @@
     try { localStorage.setItem("grahko-lang", b.dataset.setLang); } catch (e) {}
   }));
 
-  // Festival countdown
-  function festival(){
-    const end = new Date(FESTIVAL.orderBy + "T23:59:59+05:30");
-    const days = Math.ceil((end - new Date()) / 86400000);
-    const strip = $("#fest");
-    if (days < 1) { strip.classList.remove("on"); return; }
-    strip.classList.add("on");
-    $$(".js-fest-count").forEach(el => {
-      const hi = !!el.closest(".hi");
-      el.textContent = days === 1 ? (hi ? "आज ऑर्डर का आखिरी दिन!" : "Today is the last day to order!")
-                     : days === 2 ? (hi ? "कल ऑर्डर का आखिरी दिन!" : "Tomorrow is the last day to order!")
-                     : (hi ? `ऑर्डर के लिए बस ${days} दिन बाकी` : `Only ${days} days left to order`);
-    });
-    $$(".js-fest-name").forEach(el => el.textContent = FESTIVAL[el.closest(".hi") ? "hi" : "en"]);
-    const save = Math.max(0, ...Object.keys(OFFER.regular).map(k => priceWas(k) ? priceWas(k) - priceNow(k) : 0));
-    $$(".js-fest-save").forEach(el => el.textContent = rupee(save));
-    $(".op-big").style.display = save ? "" : "none";
-  }
   // Offer details open from the nav pill
   const offerBtn = $("#offerBtn"), offerPop = $("#offerPop");
   const setOffer = open => { offerPop.hidden = !open; offerBtn.setAttribute("aria-expanded", open ? "true" : "false"); };
@@ -1645,25 +1672,23 @@
     io.observe(countEl);
   }
 
-  // Fixed contact details
-  $$(".js-call").forEach(a => a.href = "tel:+" + CONFIG.whatsapp);
-  $$(".js-mail").forEach(a => a.href = "mailto:" + CONFIG.email);
-  $$(".js-phone-text").forEach(s => s.textContent = CONFIG.phoneText);
-  $$(".js-mail-text").forEach(s => s.textContent = CONFIG.email);
+  contactDetails();
+
+  // Payment box: each way to pay shows only once it is filled in in config.js
+  const upiSet = !CONFIG.upiId.startsWith("yourname@"), rzpSet = !CONFIG.razorpayLink.endsWith("your-link");
   $$(".js-upi-text").forEach(s => s.textContent = CONFIG.upiId);
   $$(".js-upi").forEach(a => a.href = "upi://pay?pa=" + encodeURIComponent(CONFIG.upiId) + "&pn=" + encodeURIComponent(CONFIG.payeeName) + "&cu=INR");
   $$(".js-pay").forEach(a => a.href = CONFIG.razorpayLink);
-  $$(".js-year").forEach(s => s.textContent = new Date().getFullYear());
+  $$(".js-upi,.upi-row").forEach(el => el.hidden = !upiSet);
+  $$(".js-pay").forEach(el => el.hidden = !rzpSet);
+  $(".paybox").hidden = !upiSet && !rzpSet;
 
   // Open a shared preview link (?n=name&t=type&a=area)
   const qp = new URLSearchParams(location.search);
   if (qp.get("n")) nameEl.value = qp.get("n").slice(0, 32);
   if (qp.get("a")) areaEl.value = qp.get("a").slice(0, 28);
   if (TYPES[qp.get("t")]) type = qp.get("t");
-  let saved = null;
-  try { saved = localStorage.getItem("grahko-lang"); } catch (e) {}
-  const ql = qp.get("lang");
-  setLang(ql === "en" || ql === "hi" ? ql : (saved === "hi" ? "hi" : "en"));
+  setLang(savedLang());
 
   if (!reduced && !qp.get("n") && !qp.get("t")) {
     $(".phone").classList.add("demo");
