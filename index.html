@@ -315,7 +315,7 @@
 </div>
 
 <!-- ============ HERO ============ -->
-<header class="hero" id="top">
+<header data-nodock class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1>
@@ -326,7 +326,7 @@
       <form class="hero-try" id="heroTry">
         <label for="heroName"><span class="en">Type your shop's name and see how it looks</span><span class="hi">दुकान का नाम लिखिए और देखिए कैसी दिखेगी</span></label>
         <div class="try-row">
-          <input id="heroName" class="inp" type="text" maxlength="32" autocomplete="off" placeholder="e.g. Sharma Electricals">
+          <input id="heroName" enterkeyhint="go" class="inp" type="text" maxlength="32" autocomplete="off" placeholder="e.g. Sharma Electricals">
           <button class="btn btn-dark" type="submit"><span class="en">Show me</span><span class="hi">दिखाइए</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </form>
@@ -351,7 +351,7 @@
 </header>
 
 <!-- ============ STUDIO: SEE YOUR SHOP LIVE ============ -->
-<section class="studio" id="studio">
+<section data-nodock class="studio" id="studio">
   <div class="wrap">
     <div class="stage">
     <div class="stage-grid">
@@ -623,7 +623,7 @@
 </section>
 
 <!-- ============ CONTACT + PAY ============ -->
-<section class="contact" id="contact">
+<section data-nodock class="contact" id="contact">
   <div class="wrap">
     <div>
       <h2><span class="hi">चलिए, आपकी दुकान ऑनलाइन लाते हैं।</span><span class="en">Let's put your shop online.</span></h2>
@@ -672,9 +672,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="buybar" id="buybar" aria-hidden="true">
-  <div class="bb-txt"><small class="js-name-bar"></small><b class="js-plan-price"></b></div>
-  <a class="btn btn-wa" id="barBtn" href="#" target="_blank" rel="noopener"><span class="hi">यह चाहिए</span><span class="en">I want this</span></a>
+<!-- Phones: one bar at the bottom, call or WhatsApp. Bigger screens keep the round button. -->
+<div class="dock" id="dock">
+  <a class="btn btn-line js-call" href="#"><svg class="i" aria-hidden="true"><use href="#i-call"/></svg><span class="hi">कॉल करें</span><span class="en">Call</span></a>
+  <a class="btn btn-wa js-wa" href="#"><svg class="i i-fill" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
 </div>
 
 <a class="fab js-wa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
@@ -1143,7 +1144,6 @@
         sfxBox.appendChild(b);
       });
     }
-    $(".js-name-bar").textContent = name;
     $$("[data-plan]").forEach(c => c.classList.toggle("is-rec", c.dataset.plan === t.plan));
 
     // Buy + share links
@@ -1152,7 +1152,6 @@
       ? `नमस्ते! मुझे अपनी दुकान "${name}" (${typeName}) के लिए वेबसाइट चाहिए।` + (area ? ` जगह: ${area}।` : "") + ` मैंने "${planName(t.plan).hi}" प्लान देखा।` + (photoUrl ? " दुकान की फोटो भी भेज रहा हूँ।" : "")
       : `Hi! I want a website for my shop "${name}" (${typeName}).` + (area ? ` Location: ${area}.` : "") + ` I saw the "${planName(t.plan).en}" plan.` + (photoUrl ? " I'm sending a photo of my shop too." : "");
     $("#buyBtn").href = waLink(buyMsg);
-    $("#barBtn").href = waLink(buyMsg);
 
     const params = new URLSearchParams({ t: type });
     if (nameEl.value.trim()) params.set("n", nameEl.value.trim());
@@ -1432,14 +1431,7 @@
     $$(".reveal").forEach(el => rv.observe(el));
   } else $$(".reveal").forEach(el => el.classList.add("in"));
 
-  // Sticky buy bar on phones: shows once the visitor scrolls past the preview's own button
-  const bar = $("#buybar");
-  if ("IntersectionObserver" in window) {
-    let buyVisible = true, pastTop = false;
-    const update = () => { const on = !buyVisible && pastTop; bar.classList.toggle("show", on); document.body.classList.toggle("bar-on", on); bar.setAttribute("aria-hidden", on ? "false" : "true"); };
-    new IntersectionObserver(e => { buyVisible = e[0].isIntersecting; update(); }).observe($("#buyBtn"));
-    new IntersectionObserver(e => { pastTop = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; update(); }).observe($(".builder"));
-  }
+  dock();
 
   // Services dropdown in the nav: hover on desktop, tap to open on touch screens
   const dd = $("#svcDd"), ddBtn = $("#svcDd .nav-dd-btn");

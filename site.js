@@ -50,6 +50,19 @@ function contactDetails(){
   $$(".js-year").forEach(s => s.textContent = new Date().getFullYear());
 }
 
+// Call / WhatsApp bar on phones. It steps aside where the page already has its own button ([data-nodock]).
+function dock(){
+  const bar = $("#dock");
+  if (!("IntersectionObserver" in window)) { bar.classList.add("show"); return; }
+  const seen = new Set();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    bar.classList.toggle("show", !seen.size);
+    bar.inert = seen.size > 0;
+  });
+  $$("[data-nodock], footer").forEach(el => io.observe(el));
+}
+
 const savedLang = () => {
   const q = new URLSearchParams(location.search).get("lang");
   if (q === "en" || q === "hi") return q;

@@ -22,7 +22,7 @@ name ("Google Maps"). One idea per section, short sentences, the same words in E
 | `privacy.html`, `terms.html`, `refunds.html` | Policy pages, linked in the footer. Drafts: read them before publishing |
 | `styles.css` | Design for every page |
 | `config.js` | **Your details, prices and festival offer, used by every page** |
-| `site.js` | Shared code: prices, offer, contact details |
+| `site.js` | Shared code: prices, offer, contact details, call/WhatsApp bar on phones |
 | `vercel.json` | Lets `/services` work without `.html` |
 | `og-image.png` | Picture shown when the link is shared on WhatsApp / social media |
 | `logo.svg` | The Grahko logo, for print, WhatsApp profile picture and visiting cards |
