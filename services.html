@@ -157,7 +157,7 @@
 </div>
 
 <!-- ============ PAGE HERO ============ -->
-<header class="page-hero" id="top">
+<header data-nodock class="page-hero" id="top">
   <div class="wrap">
     <h1><span class="en">Grow your shop, <span class="soft">every month.</span></span><span class="hi">हर महीने, <span class="soft">ज़्यादा ग्राहक।</span></span></h1>
     <p class="lede"><span class="en">Promotion packages that bring in new customers, add-on services, and GST and paperwork handled for you.</span><span class="hi">नए ग्राहक लाने वाले प्रमोशन पैकेज, ऐड-ऑन सर्विस, और GST व कागज़ी काम भी हमारे ज़िम्मे।</span></p>
@@ -320,7 +320,7 @@
 
 
 <!-- ============ CONTACT ============ -->
-<section class="contact cta-band" id="contact">
+<section data-nodock class="contact cta-band" id="contact">
   <div class="wrap">
     <div>
       <h2><span class="en">Not sure what you need?</span><span class="hi">समझ नहीं आ रहा क्या चाहिए?</span></h2>
@@ -357,6 +357,12 @@
     <span class="foot-copy">© <span class="js-year"></span> Grahko</span>
   </div>
 </footer>
+
+<!-- Phones: one bar at the bottom, call or WhatsApp. Bigger screens keep the round button. -->
+<div class="dock" id="dock">
+  <a class="btn btn-line js-call" href="#"><svg class="i" aria-hidden="true"><use href="#i-call"/></svg><span class="hi">कॉल करें</span><span class="en">Call</span></a>
+  <a class="btn btn-wa js-wa" href="#"><svg class="i i-fill" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+</div>
 
 <a class="fab js-wa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
 
@@ -430,6 +436,7 @@
   } else $$(".reveal").forEach(el => el.classList.add("in"));
 
   contactDetails();
+  dock();
   setLang(savedLang());
 
   // Opening a link like services#tax: land on the section once fonts have settled the layout
